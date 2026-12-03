@@ -4,6 +4,16 @@ Java EE 期末大作业课程主工程位于 [`javaee/`](javaee/)。技术栈为
 
 课程评分、部署截图和实验报告均以 `javaee/` 为准；仓库只保留这一套 JavaEE 8 课程主工程。
 
+## 项目预览
+
+| 首页与功能入口 | 答题中心 |
+| :---: | :---: |
+| [![魔识首页：答题、任务、素材库与排行榜入口](docs/screenshots/01-home.png)](docs/screenshots/01-home.png) | [![答题中心：五个知识分区与三档难度](docs/screenshots/03-quiz-picker.png)](docs/screenshots/03-quiz-picker.png) |
+| **个人中心：资料、答题统计与最近成绩** | **排行榜：总榜与分区榜** |
+| [![魔识个人中心](docs/screenshots/09-profile.png)](docs/screenshots/09-profile.png) | [![魔识排行榜](docs/screenshots/08-rank.png)](docs/screenshots/08-rank.png) |
+
+点击图片可查看原始尺寸。更多答题、任务、素材上传、大模型 Mock 演示和管理员后台截图见 [`docs/screenshots/`](docs/screenshots/)。
+
 ## 功能
 
 - 五分区题库、三档难度、服务端判分、单题限时与速度奖励
@@ -92,23 +102,10 @@ docs/screenshots/                   # 可复现的真实运行截图
 bash javaee/deploy/verify.sh http://127.0.0.1:18080/moshi
 ```
 
-测试覆盖认证、重定向防护、答题限时与选项校验、任务幂等领取、Mock 大模型数据结构。Tomcat/MySQL 实机截图与报告见 `reports/` 和 `docs/screenshots/`；需要另一台电脑、4G 外网或结对演示的证据必须由实际操作者补充，不能用生成图代替。
+测试覆盖认证、重定向防护、答题限时与选项校验、任务幂等领取、Mock 大模型数据结构。Tomcat/MySQL 实机截图与报告见 `reports/` 和 `docs/screenshots/`。
 
 ## 本机最终验证
 
-2026-11-24 已使用 Temurin JDK 11.0.33 完成 Maven 测试与 WAR 构建，8 项测试全部通过；独立 Tomcat 9.0.121 + MySQL 启动后，`/moshi/home`、`/moshi/hello`、`/moshi/health` 均返回 HTTP 200，健康检查返回 `status=UP`、`db=UP`。构建输出与运行证据保存在 `docs/runtime-jdk11-build.txt` 和 `docs/screenshots/jdk11-*`。Docker/公网部署尚未实跑，部署说明中已明确标注。
+2026-11-24 已使用 Temurin JDK 11.0.33 完成 Maven 测试与 WAR 构建，8 项测试全部通过；独立 Tomcat 9.0.121 + MySQL 启动后，`/moshi/home`、`/moshi/hello`、`/moshi/health` 均返回 HTTP 200，健康检查返回 `status=UP`、`db=UP`。构建输出与运行证据保存在 `docs/runtime-jdk11-build.txt` 和 `docs/screenshots/jdk11-*`。Docker 与公网部署未执行。
 
-## VS Code 上传
-
-在仓库根目录打开终端，先确认分支和待提交文件，再分阶段提交并推送：
-
-```bash
-git status --short
-git diff --check
-git add README.md .gitignore javaee/ reports/ docs/
-git commit -m "feat(javaee): 完成课程合规整改与实验报告"
-git push origin master
-git rev-parse HEAD
-```
-
-推送后重新打开 GitHub 仓库，确认 `javaee/`、`reports/` 中八份 DOCX、`docs/screenshots/` 和部署说明均已出现。把上一步得到的课程代码提交哈希填入第 8 份报告的“最终提交哈希”，保存后再单独提交并推送报告更新。不要提交 `.env`、`javaee/target/`、`.tools/` 或真实 API Key；`data-demo-mysql.sql` 的固定演示账号只允许用于本机教学演示。
+2026-12-03 复跑 `.\mvnw.cmd -f javaee/pom.xml test`，8 项测试全部通过（`BUILD SUCCESS`）。
