@@ -1,0 +1,6 @@
+# 复制本文件为 db.properties，再填上你自己本机的数据库账号密码。
+# db.properties 已写进 .gitignore，不会提交到 GitHub。
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/score_db?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&useUnicode=true&allowPublicKeyRetrieval=true
+db.username=root
+db.password=你的密码

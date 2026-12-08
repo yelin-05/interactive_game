@@ -1,0 +1,10 @@
+target/
+out/
+.idea/
+*.iml
+*.log
+.DS_Store
+*.class
+
+# 本机数据库账号密码，不提交（模板见 db.properties.example）
+src/main/resources/db.properties
